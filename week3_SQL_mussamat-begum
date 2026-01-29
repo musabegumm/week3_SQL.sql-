@@ -1,0 +1,8 @@
+CREATE TABLE Medication Label (
+  patient_name TEXT
+  medication_name TEXT 
+  medication_strength
+  medication_quantity INTEGER 
+  refills TEXT and INTEGER
+  prescriber_name TEXT 
+  ); 
