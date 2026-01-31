@@ -1,4 +1,4 @@
-CREATE TABLE Medication Label (
+CREATE TABLE Medication_records (
   patient_name TEXT
   medication_name TEXT 
   medication_strength
@@ -6,3 +6,28 @@ CREATE TABLE Medication Label (
   refills TEXT and INTEGER
   prescriber_name TEXT 
   ); 
+
+-- Insert data into Medication_records --
+  INSERT INTO Medication Label (patient_id, name, medication_name, medication_strength, medication_quantity, refills, prescriber_name) VALUES 
+  (1, 'Brooke Adams', 'Metroprolol', 25mg, 60 tablets, 2x refills, 'Dr. Paul Tracy'),
+  (2, 'Helina D'vinski', 'Omeprazole', 20mg, 35 tablets, 1x refill,'Dr. Paul Tracy'),
+  (3, 'Tom Broski', 'Advil', 500mg, 100 tablets, 'no refill', 'Dr. Paul Tracy');
+
+ SELECT * FROM Medication_records;
+
+
+-- Show me the maximum number of milligrams taken by each patients? --
+
+SELECT Medication_records, max(medication_strength) max_milligrams
+ from Medication_records
+ GROUP By Medication_records;
+
+ -- Aggregation 
+SELECT prescriber_name, min(medication_strength) Min_medication_strenth
+from medication_records 
+group by medication_name
+ORDER by 3;
+
+SELECT DISTINCT (DISTINCT medication_quantity) from Medication_records;
+
+
